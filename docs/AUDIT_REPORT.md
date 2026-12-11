@@ -9,6 +9,30 @@ Issue [#1](https://github.com/viacom-id/sina-webui/issues/1). Status: inventaris
 - Workspace berjalan di Linux x86_64. Portal SSH yang terlihat mengarah ke workspace Cloud. Tidak ditemukan alias SSH terkait SINA atau jalur ke Mac mini yang dapat digunakan. Pemeriksaan HTTPS URL publik menghasilkan penolakan CONNECT 403 dari proxy Cloud sebelum respons origin. Ini belum memberi informasi tentang status aplikasi atau tunnel produksi.
 - Commit referensi upstream `f8e9e6cef585b4bb83029d717ac4bef47ddb2a28` menunjukkan frontend SvelteKit/Vite dan backend FastAPI yang menyajikan direktori static dan build frontend. Lokasi bundle berbeda antara checkout sumber dan paket Python. Ini referensi upstream dan perlu dicocokkan dengan rilis yang berjalan. [Frontend](https://github.com/open-webui/open-webui/blob/f8e9e6cef585b4bb83029d717ac4bef47ddb2a28/package.json) · [Backend](https://github.com/open-webui/open-webui/blob/f8e9e6cef585b4bb83029d717ac4bef47ddb2a28/backend/open_webui/main.py)
 
+## Pemeriksaan lanjutan dari Cloud
+
+- `main` pada `e85ec6f4f694296783d56f432976f98e37fb46ed` sudah memuat PR #8. Skrip audit pada branch Fase 0 cocok dengan salinan di merge tersebut, lulus `bash -n`, dan sudah ditinjau untuk akses file, perintah yang dipanggil, serta keluaran. Inspeksi ini berlaku untuk salinan Git, karena file pada Mac belum dapat dibaca.
+- Uji SSH noninteraktif ke port 22 pada alamat LAN yang diberikan operator menghasilkan `Connection refused` setelah mengisolasi konfigurasi klien SSH Cloud yang bermasalah. Sesi tidak mencapai pertukaran host key atau autentikasi. Snapshot jaringan Cloud menunjukkan VPN belum dikonfigurasi. Penolakan koneksi dari Cloud belum menjelaskan kondisi port 22 dari jaringan operator.
+- Permintaan HTTPS ke `/api/version` mendapat penolakan CONNECT 403 dari proxy Cloud sebelum menerima respons origin. Versi aktif, metode pemasangan, branding, penyimpanan, Ollama, RAG dan konfigurasi layanan masih menunggu bukti operator. Fase 0 belum siap disetujui.
+
+### Memverifikasi dan menjalankan skrip yang sudah ada
+
+Pada Terminal Mac mini, atau setelah masuk melalui SSH dari perangkat yang berada di LAN yang sama, jalankan perintah berikut. Jika SSH meminta autentikasi, masukkan kredensial hanya di prompt Terminal. Pada koneksi pertama, cocokkan fingerprint SSH dengan fingerprint yang diperoleh dari Mac mini melalui jalur tepercaya.
+
+```bash
+(
+  set -e
+  cd "$HOME/sina-ai/audit"
+  printf '%s  %s\n' \
+    '5d9f5ef3310b28534cbc31777fd45f5ea271c899c32e6ffb686fbd0002e7649b' audit.sh |
+    /usr/bin/shasum -a 256 -c -
+  BASH_ENV= /bin/bash -n ./audit.sh
+  BASH_ENV= /bin/bash ./audit.sh
+)
+```
+
+Checksum mengacu pada [skrip yang sudah ditinjau di merge PR #8](https://github.com/viacom-id/sina-webui/blob/e85ec6f4f694296783d56f432976f98e37fb46ed/scripts/audit.sh). Ketidakcocokan checksum atau kegagalan pemeriksaan sintaks menghentikan rangkaian sebelum eksekusi. Jika gagal, laporkan hasil pemeriksaannya untuk ditinjau. Operator dapat memakai daftar bukti di bawah untuk melengkapi inventaris. Rekomendasi sementara tetap konfigurasi resmi dengan atribusi dipertahankan, menunggu versi dan opsi yang terverifikasi.
+
 ## Bukti yang perlu dikonfirmasi
 
 | Area | Informasi awal atau batas deteksi | Bukti minimum dari operator |
