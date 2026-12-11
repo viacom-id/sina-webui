@@ -1,0 +1,3 @@
+# Architecture
+
+Browser → existing Cloudflare Tunnel → Open WebUI → Ollama / existing RAG. Verify actual topology in Phase 0. Repository contains only branding assets, configuration templates, versioned patches, scripts and tests. Keep runtime and persistent data outside Git. Prefer official settings; otherwise use version-pinned reproducible frontend patches only if license permits. Avoid blind DOM replacement and security bypasses. If branding is not permitted, retain required attribution or propose independent frontend with supported API. Document decision and compatibility matrix before implementation.
