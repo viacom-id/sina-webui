@@ -1,0 +1,19 @@
+/* Supplemental SINA artwork. Upstream name, logo, and controls remain visible. */
+#auth-login-card::before {
+  content: "";
+  display: block;
+  width: 4.75rem;
+  height: 4.75rem;
+  margin: 0 auto 1rem;
+  background: url("/static/sina/logo.png") center / contain no-repeat;
+}
+
+#sidebar-webui-name::after {
+  content: "";
+  display: inline-block;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-inline-start: .35rem;
+  vertical-align: middle;
+  background: url("/static/sina/logo.png") center / contain no-repeat;
+}
