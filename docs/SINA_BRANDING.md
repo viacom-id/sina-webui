@@ -4,7 +4,13 @@
 
 - Halaman sambutan SINA aktif pada origin Open WebUI di `/static/sina/index.html`. Teksnya **Selamat datang di SINA** dan tombol **Login** menuju `/auth`, alur autentikasi aplikasi. Narasi di dekat tombol adalah copy baru. Sumber kredo resmi LBA Cloud belum terverifikasi.
 - Logo SINA menggunakan [master yang disetujui](../assets/ico%20sina-ai.png) dengan SHA-256 `f069d4ee037ddd55924e0db17d0a12b5c5aea1ef71e6e29eae1f42a9c035e667`. [CSS tambahan](../branding/custom.css) menampilkan logo pada kartu login asli dan di samping nama pada sidebar chat. Nama dan ikon Open WebUI asli tetap tampil. Kelayakan pengecualian branding belum dikonfirmasi.
-- `WEBUI_NAME=SINA` menghasilkan nama aplikasi **SINA (Open WebUI)**. URL root `/` tetap membuka rute aplikasi asli. Konfigurasi Cloudflare Tunnel tidak diubah.
+- `WEBUI_NAME=SINA` menghasilkan nama aplikasi **SINA (Open WebUI)**. URL root `/` membuka halaman sambutan bagi browser tanpa token sesi. Browser dengan sesi aktif tetap membuka chat. Rute `/auth`, tautan langsung, serta root dengan query atau fragmen tetap mengikuti alur asli. Konfigurasi Cloudflare Tunnel tidak diubah.
+
+## Rute sambutan
+
+[Aturan rute](../branding/welcome-route.js) dipasang sebagai skrip inline pertama di `<head>` pada salinan `index.html` frontend 0.14.0 yang dijaga versi. Aturan memakai keberadaan token browser sebagai petunjuk routing saja. Validasi sesi dan izin tetap ditangani Open WebUI. Skrip tidak membaca nilai token untuk keperluan lain. Browser dengan token lama diteruskan ke penanganan sesi asli. Jika penyimpanan browser tidak bisa dibaca, gunakan alur asli.
+
+Browser LAN tanpa sesi membuka sambutan dari root, lalu Login membuka formulir asli tanpa putaran. Browser LAN dengan sesi aktif langsung membuka chat di root dan logo SINA ada di sidebar. Akses publik dari klien pemeriksaan mendapat HTTP 403, sehingga hasil browser publik belum terverifikasi. Snapshot privat `sina-welcome-20261211T083937+0700/index.html` dapat dipulihkan ke `frontend/index.html` menggunakan penggantian file atomik. Perubahan ini diterapkan tanpa restart.
 
 ## Pemeliharaan dan pemulihan
 
