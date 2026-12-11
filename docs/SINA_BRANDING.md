@@ -10,7 +10,7 @@
 
 [Aturan rute](../branding/welcome-route.js) dipasang sebagai skrip inline pertama di `<head>` pada salinan `index.html` frontend 0.14.0 yang dijaga versi. Aturan memakai keberadaan token browser sebagai petunjuk routing saja. Validasi sesi dan izin tetap ditangani Open WebUI. Skrip tidak membaca nilai token untuk keperluan lain. Browser dengan token lama diteruskan ke penanganan sesi asli. Jika penyimpanan browser tidak bisa dibaca, gunakan alur asli.
 
-Browser LAN tanpa sesi membuka sambutan dari root, lalu Login membuka formulir asli tanpa putaran. Browser LAN dengan sesi aktif langsung membuka chat di root dan logo SINA ada di sidebar. Akses publik dari klien pemeriksaan mendapat HTTP 403, sehingga hasil browser publik belum terverifikasi. Snapshot privat `sina-welcome-20261211T083937+0700/index.html` dapat dipulihkan ke `frontend/index.html` menggunakan penggantian file atomik. Perubahan ini diterapkan tanpa restart.
+Browser LAN tanpa sesi membuka sambutan dari root, lalu Login membuka formulir asli tanpa putaran. Browser LAN dengan sesi aktif langsung membuka chat di root dan logo SINA ada di sidebar. Pemeriksaan HTTPS pada domain publik mengembalikan HTTP 200 untuk halaman root, script routing yang tertanam, halaman sambutan, CSS tambahan dan logo dengan checksum master. Perilaku browser diverifikasi pada origin LAN; sesi autentikasi domain publik belum diuji. Snapshot privat `sina-welcome-20261211T083937+0700/index.html` dapat dipulihkan ke `frontend/index.html` menggunakan penggantian file atomik. Perubahan ini diterapkan tanpa restart.
 
 ## Pemeliharaan dan pemulihan
 
