@@ -1,0 +1,32 @@
+<style data-sina-login-intro>
+  #auth-login-card .sina-login-intro {
+    margin: .55rem 0 0;
+    font-size: .9rem;
+    line-height: 1.55;
+    color: inherit;
+  }
+</style>
+<script data-sina-login-intro>
+(() => {
+  if (window.location.pathname !== "/auth") return;
+
+  function insertIntro() {
+    const heading = document.querySelector("#auth-login-card form h1");
+    if (!heading) return false;
+    if (heading.nextElementSibling?.classList.contains("sina-login-intro")) return true;
+
+    const intro = document.createElement("p");
+    intro.className = "sina-login-intro";
+    intro.lang = "id";
+    intro.textContent = "SINA adalah asisten digital kesehatan yang membantu Anda memahami informasi kesehatan dan menemukan panduan yang relevan.";
+    heading.after(intro);
+    return true;
+  }
+
+  if (insertIntro()) return;
+  const observer = new MutationObserver(() => {
+    if (insertIntro()) observer.disconnect();
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
