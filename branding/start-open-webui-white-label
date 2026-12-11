@@ -1,0 +1,24 @@
+#!/bin/bash
+set -euo pipefail
+base="$HOME/sina-ai"
+venv="$base/webui/.venv"
+branding="$base/branding"
+overlay="$branding/0.14.0/frontend-sina"
+expected=2d47ce747de78d34a3e3d4faa270089db82edde7e1a970d2ec54c04da28035d8
+fingerprint=$("$venv/bin/python" - <<'PY'
+from hashlib import sha256
+from importlib.metadata import distribution
+dist = distribution("open-webui")
+print(dist.version, sha256(dist.locate_file("open_webui/env.py").read_bytes()).hexdigest())
+PY
+) || fingerprint=''
+if [[ "$fingerprint" == "0.14.0 $expected" &&
+      -s "$overlay/index.html" &&
+      -s "$overlay/static/favicon.png" &&
+      -s "$branding/serve-sina.py" ]]; then
+  export FRONTEND_BUILD_DIR="$overlay"
+  exec "$venv/bin/python" "$branding/serve-sina.py" "$@"
+fi
+unset FRONTEND_BUILD_DIR
+printf '%s\n' 'SINA: using the installed Open WebUI frontend.' >&2
+exec "$venv/bin/open-webui" "$@"
