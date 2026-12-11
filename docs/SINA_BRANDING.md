@@ -1,15 +1,23 @@
 # Branding SINA pada Open WebUI 0.14.0
 
-LaunchAgent produksi memakai `EnvironmentVariables.WEBUI_NAME=SINA`. Open WebUI sendiri menambahkan atribusi `(Open WebUI)`. Setelah restart, `/api/config` dan judul tab menampilkan **SINA (Open WebUI)**, `/api/version` tetap 0.14.0, dan sesi yang sudah masuk memuat composer. Nama sementara dikoreksi sebelum pembaruan ini. Tunnel dan aset aplikasi bawaan tidak diubah.
+## Terpasang 11 Desember 2026 WIB
 
-## Halaman masuk SINA
+- Halaman sambutan SINA aktif pada origin Open WebUI di `/static/sina/index.html`. Teksnya **Selamat datang di SINA** dan tombol **Login** menuju `/auth`, alur autentikasi aplikasi. Narasi di dekat tombol adalah copy baru. Sumber kredo resmi LBA Cloud belum terverifikasi.
+- Logo SINA menggunakan [master yang disetujui](../assets/ico%20sina-ai.png) dengan SHA-256 `f069d4ee037ddd55924e0db17d0a12b5c5aea1ef71e6e29eae1f42a9c035e667`. [CSS tambahan](../branding/custom.css) menampilkan logo pada kartu login asli dan di samping nama pada sidebar chat. Nama dan ikon Open WebUI asli tetap tampil. Kelayakan pengecualian branding belum dikonfirmasi.
+- `WEBUI_NAME=SINA` menghasilkan nama aplikasi **SINA (Open WebUI)**. URL root `/` tetap membuka rute aplikasi asli. Konfigurasi Cloudflare Tunnel tidak diubah.
 
-[Preview HTML](../branding/index.html) memakai master [ikon SINA](../assets/ico%20sina-ai.png), palet hijau dan aksen emas dari [design system](DESIGN_SYSTEM.md), serta tampilan responsif terang/gelap. Halaman ditayangkan terpisah dari paket Python. Saat staging, konfigurasikan tautan **Masuk ke SINA** ke origin login yang disetujui. Tautan relatif `/auth` pada sumber sesuai untuk hosting dengan route login pada origin yang sama. Tidak ada formulir kredensial pada halaman SINA. Preview belum terpasang pada routing produksi.
+## Pemeliharaan dan pemulihan
 
-Rilis yang terpasang menyalin logo bawaan dari aset frontend saat startup. Nama aplikasi memiliki konfigurasi lokal yang terverifikasi. Penggantian logo di UI native masih memerlukan opsi yang didukung dan peninjauan izin penggunaan merek. Untuk perubahan tampilan yang bisa dipelihara lintas versi, uji halaman SINA terpisah dengan atribusi Open WebUI dan autentikasi asli.
+`STATIC_DIR` menunjuk direktori di luar paket Python. Tempatkan halaman dari [sumber HTML](../branding/index.html) di subdirektori `sina` dan salin ikon ke `sina/logo.png`. Pada salinan tersebut, ubah URL relatif ikon menjadi `./logo.png`. Paket menyalin aset bawaannya ke direktori static saat startup, sementara subdirektori `sina` bertahan. CSS diterapkan dari salinan frontend eksternal di `~/sina-ai/branding/0.14.0/frontend`. [Wrapper launchd](../branding/start-open-webui) meneruskan argumen start asli dan mengaktifkan salinan frontend hanya untuk 0.14.0. Pada versi berbeda, frontend bawaan dipakai. Regenerasikan overlay dari distribusi baru dan uji tampilannya sebelum mengganti versi yang diizinkan wrapper.
 
-## Rollback dan status audit
+Snapshot privat `sina-landing-20261211T082953+0700/original.plist` memulihkan konfigurasi sebelum halaman dan CSS. Lepas job, tunggu listener berhenti, pulihkan plist, lalu bootstrap ulang dan cek versi serta login. Percobaan bootstrap awal sempat bertumpang tindih dengan job yang masih berhenti. Layanan dimuat ulang dan deploy berhasil setelah verifikasi penghentian.
 
-Untuk kembali ke konfigurasi pra-branding, pulihkan plist dari snapshot `branding-20261211T082348+0700/original.plist` di folder backup privat. Snapshot berikutnya menyimpan nama sementara dan hanya digunakan untuk memulihkan langkah koreksi itu. Lepas job, tunggu pelepasan listener, pulihkan plist, bootstrap ulang, dan periksa nama serta versi pada origin.
+## Verifikasi
 
-Fase 0 membuktikan login, chat, serta respons dengan koleksi terlampir. Bukti sitasi per dokumen dan restore staging masih terbuka. [Ringkasan audit](https://github.com/viacom-id/sina-webui/pull/8#issuecomment-7606290930)
+Browser LAN menampilkan halaman sambutan dan memuat logo. Dari sesi terpisah tanpa cookie login, tombol Login membuka formulir asli, dengan logo tambahan terverifikasi di kartu login. Dari sesi terautentikasi, sidebar memperlihatkan nama dan ikon bawaan beserta logo SINA. Origin melaporkan 0.14.0 dan PNG favicon bawaan memiliki checksum yang sama sebelum dan sesudah deploy. Pengujian sintetis wrapper memverifikasi pemilihan overlay pada 0.14.0 dan fallback versi lain.
+
+Bukti sitasi RAG pada tingkat dokumen serta uji restore backup di staging masih terbuka. [Laporan Fase 0](https://github.com/viacom-id/sina-webui/pull/8#issuecomment-7606290930)
+
+## Ketentuan upstream
+
+Klausul 4 pada paket terpasang dan [lisensi v0.14.0](https://github.com/open-webui/open-webui/blob/v0.14.0/LICENSE) mewajibkan merek asli dipertahankan kecuali jumlah pengguna individu dengan akses langsung tidak melebihi 50 pada setiap jendela bergulir 30 hari, ada izin tertulis khusus dari pemegang hak, atau ada lisensi Enterprise yang secara eksplisit mencakup perubahan. Jika dasar izin dikonfirmasi, perubahan berikutnya tetap perlu pemeriksaan pada login, sidebar, judul, PWA, dan permukaan lain yang relevan.
