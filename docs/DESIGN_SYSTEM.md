@@ -1,0 +1,3 @@
+# Design system
+
+Brand: SINA AI. Tagline: Intelligent Healthcare Assistant. Use approved S icon supplied by owner, no redesign or leaves. Primary #075B50, secondary #0D9488, accent #D4AF37, light #F5F8F7, dark #0B1515. Inter or system font. Gold accents only. Clean healthcare technology style. Desktop split login; mobile single column, centered icon, compact spacing, safe areas, keyboard support. Maintain accessible contrast, labels, focus and reduced motion. Support Indonesian and English, light/dark. Login: Selamat Datang di SINA AI; Masuk ke SINA AI. Footer: SINA AI — LBA Cloud, plus required upstream attribution. Chat welcome: Halo, saya SINA AI. Ada yang bisa saya bantu hari ini?
