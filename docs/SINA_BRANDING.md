@@ -9,6 +9,12 @@ Operator mengonfirmasi sekitar tiga orang memiliki akses langsung. Deployment me
 - [Wrapper](../branding/start-open-webui-white-label) hanya mengaktifkan salinan frontend dan [nama runtime](../branding/serve-sina.py) jika versi dan SHA-256 modul cocok. Versi atau hash lain memakai frontend dari paket. [Generator aset](../branding/prepare-white-label.py) membentuk varian ikon dari master yang diverifikasi. [URL berversi](../branding/branding-cache.py) mengatasi cache ikon lama. Checksum ikon terverifikasi pada URL publik berversi. Cloudflare Tunnel tidak diubah.
 - Untuk kembali ke tahap sebelumnya, lepas LaunchAgent dan tunggu listener berhenti. Pulihkan plist dan halaman sambutan dari snapshot privat `sina-full-branding-20261211T090539+0700`. Bootstrap ulang lalu cek root, login, nama dan versi.
 
+## Narasi pada login native
+
+Pada 11 Desember 2026 WIB, [fragmen narasi](../branding/login-intro.html) ditambahkan ke head salinan frontend 0.14.0. Fragmen menempatkan paragraf berbahasa Indonesia setelah heading dan sebelum kolom formulir pada `/auth`, tanpa mengubah kontrol atau pengiriman form. Halaman sambutan mempertahankan teks yang sama. Browser tanpa sesi di domain publik menunjukkan seluruh paragraf berada dalam viewport pada 1440 × 900 dan 390 × 844 untuk kedua halaman. Kolom email dan password serta tombol aktif. Menekan Sign in pada formulir kosong memfokuskan email sesuai validasi form. Kredensial tidak dikirim pada pengujian ini.
+
+Perubahan diterapkan tanpa restart. Untuk rollback, pulihkan `frontend-sina/index.html` secara atomik dari snapshot privat `sina-login-intro-20261211T091127+0700/index.html`.
+
 ## Tahap awal sebelum pengecualian dikonfirmasi
 
 ## Terpasang 11 Desember 2026 WIB
