@@ -1,9 +1,20 @@
 # Branding SINA pada Open WebUI 0.14.0
 
+## Branding utama berlaku 11 Desember 2026 pukul 09.05 WIB
+
+Operator mengonfirmasi sekitar tiga orang memiliki akses langsung. Deployment memakai pengecualian jumlah pengguna pada klausul 4 [lisensi v0.14.0](https://github.com/open-webui/open-webui/blob/v0.14.0/LICENSE). Batasnya 50 orang dengan akses langsung pada setiap periode 30 hari bergulir. Jika akan melampaui batas, pulihkan branding upstream atau dapatkan izin tertulis atau lisensi Enterprise yang berlaku terlebih dahulu. Berkas lisensi dan pemberitahuan upstream tetap disimpan dalam paket.
+
+- Sambutan publik mempertahankan logo SINA, judul **Selamat datang di SINA**, narasi asisten digital kesehatan, dan **Login**. Tombol membuka formulir native. Browser publik memperlihatkan **Sign in to SINA** dan logo baru tanpa tulisan Open WebUI yang terlihat.
+- Sidebar kiri pada sesi LAN terautentikasi menampilkan label dan logo SINA. Nama aplikasi dari API, judul HTML, dan nama PWA publik adalah SINA. Backend tetap 0.14.0. Sesi chat terautentikasi pada domain publik tidak tersedia untuk pengujian.
+- [Wrapper](../branding/start-open-webui-white-label) hanya mengaktifkan salinan frontend dan [nama runtime](../branding/serve-sina.py) jika versi dan SHA-256 modul cocok. Versi atau hash lain memakai frontend dari paket. [Generator aset](../branding/prepare-white-label.py) membentuk varian ikon dari master yang diverifikasi. [URL berversi](../branding/branding-cache.py) mengatasi cache ikon lama. Checksum ikon terverifikasi pada URL publik berversi. Cloudflare Tunnel tidak diubah.
+- Untuk kembali ke tahap sebelumnya, lepas LaunchAgent dan tunggu listener berhenti. Pulihkan plist dan halaman sambutan dari snapshot privat `sina-full-branding-20261211T090539+0700`. Bootstrap ulang lalu cek root, login, nama dan versi.
+
+## Tahap awal sebelum pengecualian dikonfirmasi
+
 ## Terpasang 11 Desember 2026 WIB
 
 - Halaman sambutan SINA aktif pada origin Open WebUI di `/static/sina/index.html`. Teksnya **Selamat datang di SINA** dan tombol **Login** menuju `/auth`, alur autentikasi aplikasi. Narasi di dekat tombol adalah copy baru. Sumber kredo resmi LBA Cloud belum terverifikasi.
-- Logo SINA menggunakan [master yang disetujui](../assets/ico%20sina-ai.png) dengan SHA-256 `f069d4ee037ddd55924e0db17d0a12b5c5aea1ef71e6e29eae1f42a9c035e667`. [CSS tambahan](../branding/custom.css) menampilkan logo pada kartu login asli dan di samping nama pada sidebar chat. Nama dan ikon Open WebUI asli tetap tampil. Kelayakan pengecualian branding belum dikonfirmasi.
+- Logo SINA menggunakan [master yang disetujui](../assets/ico%20sina-ai.png) dengan SHA-256 `f069d4ee037ddd55924e0db17d0a12b5c5aea1ef71e6e29eae1f42a9c035e667`. [CSS tambahan](../branding/custom.css) menampilkan logo pada kartu login asli dan di samping nama pada sidebar chat. Nama dan ikon Open WebUI asli tetap tampil. Pada tahap awal, kelayakan pengecualian branding belum dikonfirmasi.
 - `WEBUI_NAME=SINA` menghasilkan nama aplikasi **SINA (Open WebUI)**. URL root `/` membuka halaman sambutan bagi browser tanpa token sesi. Browser dengan sesi aktif tetap membuka chat. Rute `/auth`, tautan langsung, serta root dengan query atau fragmen tetap mengikuti alur asli. Konfigurasi Cloudflare Tunnel tidak diubah.
 
 ## Rute sambutan
