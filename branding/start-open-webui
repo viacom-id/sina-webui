@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+base="$HOME/sina-ai"
+venv="$base/webui/.venv"
+overlay="$base/branding/0.14.0/frontend"
+version=$("$venv/bin/python" -c 'from importlib.metadata import version; print(version("open-webui"))' 2>/dev/null) || version=''
+if [[ "$version" == '0.14.0' && -s "$overlay/static/custom.css" && -s "$overlay/index.html" ]]; then
+  export FRONTEND_BUILD_DIR="$overlay"
+else
+  unset FRONTEND_BUILD_DIR
+  printf '%s\n' 'SINA: using the installed Open WebUI frontend.' >&2
+fi
+exec "$venv/bin/open-webui" "$@"
