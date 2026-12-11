@@ -1,6 +1,6 @@
 # Laporan audit Fase 0 — Open WebUI
 
-Issue [#1](https://github.com/viacom-id/sina-webui/issues/1). Aktivasi produksi 0.14.0 dan backup terverifikasi. Uji aplikasi terautentikasi dan restore staging masih terbuka.
+Issue [#1](https://github.com/viacom-id/sina-webui/issues/1). Aktivasi produksi 0.14.0 dan backup terverifikasi. Login dan chat lulus. Kueri koleksi menghasilkan jawaban, dengan verifikasi sitasi per dokumen dan restore staging masih terbuka.
 
 ## Pemeliharaan 11 Desember 2026 (WIB)
 
@@ -8,7 +8,8 @@ Issue [#1](https://github.com/viacom-id/sina-webui/issues/1). Aktivasi produksi 
 - LaunchAgent `com.sina.webui` dihentikan dengan `launchctl bootout` pada domain GUI operator. Job dipastikan tidak terdaftar dan `lsof` tidak menemukan listener TCP 3000 sebelum proses salin.
 - Backup lokal dibuat di `~/sina-ai/backups/<timestamp>` dengan `umask 077`. Salinan diverifikasi dengan perbandingan direktori dan byte plist sebelum restart. Total 3,0 GiB teralokasi, terdiri dari instalasi 2,7 GiB, data 295 MiB, dan satu blok plist 4 KiB. Direktori utama berizin 0700, plist 0600, dan pemeriksaan tidak menemukan ACL tambahan atau izin grup/publik pada entri selain symlink. Uji restore staging masih terbuka.
 - Job dimuat kembali dengan `launchctl bootstrap`, berstatus running, dan origin loopback TCP 3000 mengembalikan `{"version":"0.14.0"}` pada `/api/version` (field versi). Konfigurasi Cloudflare Tunnel tidak diubah.
-- Halaman login dapat dimuat dari LAN dan Ollama lokal merespons pemeriksaan versi. Uji sesi login, chat melalui Open WebUI, dan query Knowledge Base menunggu sesi aplikasi terautentikasi. Branding produksi belum diterapkan.
+- Login dari LAN berhasil. Chat sementara menerima jawaban. Ollama lokal melaporkan 0.40.14, menghasilkan teks melalui API lokal, dan memperlihatkan model chat yang sama termuat ketika pengujian Open WebUI berlangsung.
+- Kueri melalui chat sementara dengan koleksi Knowledge terlampir selesai dan menyebut koleksi yang dipakai dalam teks jawaban. UI tidak menampilkan sitasi per dokumen. Uji alur koleksi berhasil, dan bukti retrieval pada tingkat dokumen masih terbuka.
 
 ## Bukti yang sudah diperiksa
 
